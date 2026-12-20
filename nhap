@@ -1,0 +1,71 @@
+string tien(ll x) {
+    string s = to_string(x), kq;
+    for (int i = 0; i < (int)s.size(); i++) {
+        if (i > 0 && (s.size() - i) % 3 == 0) kq += '.';
+        kq += s[i];
+    }
+    return kq + " VND";
+}
+
+string thoiGian() {
+    time_t t = time(nullptr);
+    char buf[32];
+    strftime(buf, sizeof(buf), "%d/%m/%Y %H:%M:%S", localtime(&t));
+    return buf;
+}
+
+
+string docDong(const string& nhac) {
+    cout << nhac << flush;
+    string s;
+    if (!getline(cin, s)) {
+        cout << "\nHet du lieu nhap. Ket thuc chuong trinh.\n";
+        exit(0);
+    }
+    const string trang = " \t\r";
+    size_t a = s.find_first_not_of(trang);
+    if (a == string::npos) return "";
+    size_t b = s.find_last_not_of(trang);
+    return s.substr(a, b - a + 1);
+}
+
+bool laSo(const string& s, ll& kq) {
+    if (s.empty() || s.size() > 15) return false;
+    for (char c : s)
+        if (!isdigit(c)) return false;
+    kq = stoll(s);
+    return true;
+}
+
+ll nhapSo(const string& nhac, ll nn, ll ln) {
+    while (true) {
+        string s = docDong(nhac);
+        ll v;
+        if (s.empty()) cout << "  [!] Khong duoc de trong, vui long nhap lai.\n";
+        else if (!laSo(s, v)) cout << "  [!] \"" << s << "\" khong phai so hop le.\n";
+        else if (v < nn || v > ln) cout << "  [!] Vui long nhap trong khoang " << nn << " - " << ln << ".\n";
+        else return v;
+    }
+}
+
+
+ll nhapTien(const string& nhac, ll nn, ll ln) {
+    while (true) {
+        string goc = docDong(nhac), s;
+        for (char c : goc)
+            if (c != '.' && c != ',' && c != ' ') s += c;
+        ll v;
+        if (goc.empty()) cout << "  [!] Khong duoc de trong, vui long nhap lai.\n";
+        else if (!laSo(s, v)) cout << "  [!] \"" << goc << "\" khong phai so tien hop le.\n";
+        else if (v < nn || v > ln) cout << "  [!] So tien phai trong khoang " << tien(nn) << " - " << tien(ln) << ".\n";
+        else return v;
+    }
+}
+
+string nhapChuoi(const string& nhac) {
+    while (true) {
+        string s = docDong(nhac);
+        if (!s.empty()) return s;
+        cout << "  [!] Khong duoc de trong, vui long nhap lai.\n";
+    }
+}
