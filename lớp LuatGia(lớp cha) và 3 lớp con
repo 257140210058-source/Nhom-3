@@ -1,0 +1,58 @@
+class LuatGia {
+public:
+    ll buocGia;  
+    ll gioiHan;  
+    LuatGia(ll b, ll g) {
+        buocGia = b;
+        gioiHan = g;
+    }
+    virtual ~LuatGia() {}
+    virtual ll giaToiThieu(ll giaCaoNhat, bool coGia, ll giaKhoiDiem) = 0;
+    virtual string kiemTra(ll gia, ll giaCaoNhat, bool coGia, ll giaKhoiDiem) = 0;
+    virtual string moTa() = 0;
+};
+
+class LuatTangDan : public LuatGia { \\ lop 
+public:
+    LuatTangDan(ll b, ll tran) : LuatGia(b, tran) {}
+    ll giaToiThieu(ll giaCaoNhat, bool coGia, ll giaKhoiDiem) {
+        if (coGia) return giaCaoNhat + buocGia;
+        return giaKhoiDiem;
+    }
+    string kiemTra(ll gia, ll giaCaoNhat, bool coGia, ll giaKhoiDiem) {
+        ll san = giaToiThieu(giaCaoNhat, coGia, giaKhoiDiem);
+        if (gia < san) return "Gia qua thap, muc toi thieu hien tai la " + tien(san) + ".";
+        if (gioiHan > 0 && gia > gioiHan) return "Gia vuot gia tran " + tien(gioiHan) + " cua phien.";
+        return "";
+    }
+    string moTa() {
+        string tran = gioiHan > 0 ? tien(gioiHan) : "khong gioi han";
+        return "Tang dan, buoc gia toi thieu " + tien(buocGia) + ", gia tran " + tran;
+    }
+};
+
+class LuatGiaKin : public LuatGia {
+public:
+    LuatGiaKin(ll tran) : LuatGia(0, tran) {}
+    ll giaToiThieu(ll giaCaoNhat, bool coGia, ll giaKhoiDiem) { return giaKhoiDiem; }
+    string kiemTra(ll gia, ll giaCaoNhat, bool coGia, ll giaKhoiDiem) {
+        if (gia < giaKhoiDiem) return "Gia kin phai tu gia khoi diem " + tien(giaKhoiDiem) + " tro len.";
+        if (gioiHan > 0 && gia > gioiHan) return "Gia kin vuot gia tran " + tien(gioiHan) + " cua phien.";
+        return "";
+    }
+    string moTa() {
+        string tran = gioiHan > 0 ? tien(gioiHan) : "khong gioi han";
+        return "Gia kin, moi nguoi nop 1 lan, gia tran " + tran;
+    }
+};
+
+class LuatHaGia : public LuatGia {
+public:
+    LuatHaGia(ll b, ll san) : LuatGia(b, san) {}
+    ll giaToiThieu(ll giaCaoNhat, bool coGia, ll giaKhoiDiem) { return giaKhoiDiem; }
+    string kiemTra(ll gia, ll giaCaoNhat, bool coGia, ll giaKhoiDiem) { return ""; }
+    string moTa() {
+        return "Ha gia, moi lan ha " + tien(buocGia) + ", gia san " + tien(gioiHan) +
+               "; nguoi dau tien chap nhan gia se thang";
+    }
+};
