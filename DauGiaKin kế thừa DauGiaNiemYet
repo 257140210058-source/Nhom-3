@@ -1,0 +1,32 @@
+class DauGiaKin : public DauGiaNiemYet {
+public:
+    DauGiaKin(string m, TaiSan ts, LuatGia *l) : DauGiaNiemYet(m, ts, l, 0) {}  // phien kin khong co gia mua ngay
+    string tenLoai() override { return "Dau gia kin"; }
+
+    void datGia(NguoiThamGia *ng, ll gia) override {
+        string loi = kiemTraChung(ng, gia);
+        for (int i = 0; i < soLuot && loi == ""; i++) {
+            if (lichSu[i].ng == ng) {
+                loi = ng->layTen() + " da nop gia kin cho phien nay, moi nguoi chi nop mot lan.";
+            }
+        }
+        // Chi kiem tra hop le so voi gia khoi diem, khong so voi gia cao nhat de tranh lo thong tin
+        if (loi == "") loi = luat->kiemTra(gia, 0, false, taiSan.giaKhoiDiem);
+
+        if (loi != "") {
+            cout << "  [LOI] " << loi << endl;
+            return;
+        }
+        ghiLuot(ng, gia);
+        ghi(ng->layTen() + " da nop mot gia kin.");  // khong ghi so tien
+        cout << "  [OK] Da nop gia kin cua " << ng->layTen() << ". Gia se duoc cong bo khi dong phien." << endl;
+        thongBao("Co them mot gia kin duoc nop (hien co " + to_string(soLuot) + " gia).", ng);
+    }
+
+    bool kiemTraKetThuc() override { return daDong; }
+    bool anGia() override { return !daDong; }
+    string giaHienTaiStr() override {
+        if (daDong) return tien(giaCaoNhat());
+        return "(kin - " + to_string(soLuot) + " gia da nop)";
+    }
+};
