@@ -1,0 +1,43 @@
+class SanDauGia {
+private:
+    PhienDauGia *phien[MAX_PHIEN];
+    int soPhien;
+    NguoiThamGia *nguoi[MAX_NGUOI];
+    int soNguoi;
+    int demTaiSan;
+
+public:
+    SanDauGia() {
+        soPhien = 0;
+        soNguoi = 0;
+        demTaiSan = 0;
+    }
+    ~SanDauGia() {
+        for (int i = 0; i < soPhien; i++) delete phien[i];
+        for (int i = 0; i < soNguoi; i++) delete nguoi[i];
+    }
+    string maPhienMoi() { return "P" + to_string(soPhien + 1); }
+    string maTaiSanMoi() { return "TS" + to_string(++demTaiSan); }
+    PhienDauGia *themPhien(PhienDauGia *p) {
+        phien[soPhien++] = p;
+        return p;
+    }
+    NguoiThamGia *themNguoi(string ten, ll hanMuc, bool vip) {
+        string ma = "NM" + to_string(soNguoi + 1);
+        if (vip) nguoi[soNguoi] = new NguoiMuaVIP(ma, ten, hanMuc);
+        else nguoi[soNguoi] = new NguoiMua(ma, ten, hanMuc);
+        return nguoi[soNguoi++];
+    }
+
+    friend PhienDauGia *chonPhien(SanDauGia &san, string muc, int loc);
+    friend NguoiThamGia *chonNguoi(SanDauGia &san);
+    friend void chucNangTao(SanDauGia &san);
+    friend void chucNangDangKy(SanDauGia &san);
+    friend void chucNangDatGia(SanDauGia &san);
+    friend void chucNangDong(SanDauGia &san);
+    friend void chucNangXem(SanDauGia &san);
+    friend void chucNangBienBan(SanDauGia &san);
+    friend void chucNangHaGia(SanDauGia &san);
+    friend void chucNangThemNguoi(SanDauGia &san);
+    friend void chucNangHopThu(SanDauGia &san);
+};
