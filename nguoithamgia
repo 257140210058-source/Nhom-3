@@ -29,24 +29,7 @@ public:
     long long han_muc() const override { return han_muc_co_ban; }
 };
 
-class NguoiMuaVIP : public NguoiMua {
-public:
-    static constexpr long long HE_SO_HAN_MUC = 2;
 
-    using NguoiMua::NguoiMua;
-
-    void cap_nhat(const PhienDauGia& phien, const string& thong_diep) override;
-    string loai() const override { return "Người mua VIP"; }
-    long long han_muc() const override { return han_muc_co_ban * HE_SO_HAN_MUC; }
-};
-
-// Định nghĩa phương thức nhận thông báo cap_nhat() (đặt sau class PhienDauGia)
-void NguoiMua::cap_nhat(const PhienDauGia& phien, const string& thong_diep) {
-    hop_thu.push_back("[" + thoi_gian_hien_tai() + "][" + phien.ma + "] " + thong_diep);
-    cout << "    -> Thông báo tới " << ten << ": " << thong_diep << "\n";
-}
-
-void NguoiMuaVIP::cap_nhat(const PhienDauGia& phien, const string& thong_diep) {
     string chi_tiet = thong_diep + " | Giá hiện tại: " + phien.mo_ta_gia_hien_tai();
     hop_thu.push_back("[VIP][" + thoi_gian_hien_tai() + "][" + phien.ma + "] " + chi_tiet);
     cout << "    -> [VIP] Thông báo ưu tiên tới " << ten << ": " << chi_tiet << "\n";
