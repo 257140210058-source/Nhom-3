@@ -1,0 +1,23 @@
+void chucNangXem(SanDauGia &san) {
+    PhienDauGia *p = chonPhien(san, "xem dien bien gia", 0);
+    if (p != NULL) p->inDienBien();
+}
+
+void chucNangBienBan(SanDauGia &san) {
+    cout << endl << "=== BIEN BAN KET QUA ===" << endl;
+    PhienDauGia *p = chonPhien(san, "lap bien ban", 2);
+    if (p == NULL) return;
+    cout << endl;
+    p->bienBan(cout);
+    if (nhapSo("Luu bien ban ra file? (1. Co / 0. Khong): ", 0, 1) == 1) {
+        string tenFile = "BienBan_" + p->layMa() + ".txt";
+        ofstream f(tenFile.c_str());
+        if (!f) {
+            cout << "  [LOI] Khong ghi duoc file " << tenFile << "." << endl;
+            return;
+        }
+        p->bienBan(f);
+        f.close();
+        cout << "  [OK] Da luu " << tenFile << endl;
+    }
+}
