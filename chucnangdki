@@ -1,0 +1,10 @@
+void chucNangDangKy(SanDauGia &san) {
+    cout << endl << "=== DANG KY THEO DOI PHIEN ===" << endl;
+    PhienDauGia *p = chonPhien(san, "theo doi", 1);
+    if (p == NULL) return;
+    NguoiThamGia *ng = chonNguoi(san);
+    if (ng == NULL) return;
+    string loi = p->dangKy(ng);
+    if (loi != "") cout << "  [LOI] " << loi << endl;
+    else cout << "  [OK] " << ng->layTen() << " da theo doi phien " << p->layMa() << "." << endl;
+}
