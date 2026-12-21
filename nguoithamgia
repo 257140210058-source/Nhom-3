@@ -24,13 +24,29 @@ public:
     virtual string loai() = 0;
 };
 
-    void cap_nhat(const PhienDauGia& phien, const string& thong_diep) override;
-    string loai() const override { return "Người mua"; }
-    long long han_muc() const override { return han_muc_co_ban; }
+class NguoiMua : public NguoiThamGia {
+protected:
+    ll hanMucCoBan;
+
+public:
+    NguoiMua(string m, string t, ll hm) : NguoiThamGia(m, t) { hanMucCoBan = hm; }
+    void capNhat(string maPhien, string tb, string giaHT) {
+        luuThongBao("[" + thoiGian() + "][" + maPhien + "] " + tb);
+        cout << "    -> Thong bao toi " << ten << ": " << tb << endl;
+    }
+    ll hanMuc() { return hanMucCoBan; }
+    string loai() { return "Nguoi mua"; }
 };
 
+class NguoiMuaVIP : public NguoiMua {
+public:
+    NguoiMuaVIP(string m, string t, ll hm) : NguoiMua(m, t, hm) {}
+    void capNhat(string maPhien, string tb, string giaHT) {  // VIP nhan thong bao chi tiet hon
+        string nd = tb + " | Gia hien tai: " + giaHT;
+        luuThongBao("[VIP][" + thoiGian() + "][" + maPhien + "] " + nd);
+        cout << "    -> [VIP] Thong bao uu tien toi " << ten << ": " << nd << endl;
+    }
+    ll hanMuc() { return hanMucCoBan * 2; }  // VIP gap doi han muc
+    string loai() { return "Nguoi mua VIP"; }
+};
 
-    string chi_tiet = thong_diep + " | Giá hiện tại: " + phien.mo_ta_gia_hien_tai();
-    hop_thu.push_back("[VIP][" + thoi_gian_hien_tai() + "][" + phien.ma + "] " + chi_tiet);
-    cout << "    -> [VIP] Thông báo ưu tiên tới " << ten << ": " << chi_tiet << "\n";
-}
