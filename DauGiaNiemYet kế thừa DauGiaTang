@@ -1,7 +1,6 @@
 class DauGiaNiemYet : public DauGiaTang {
 protected:
-    ll giaMuaNgay;  // 0 = khong co gia mua ngay
-
+    ll giaMuaNgay; 
 public:
     DauGiaNiemYet(string m, TaiSan ts, LuatGia *l, ll gmn) : DauGiaTang(m, ts, l) { giaMuaNgay = gmn; }
     string tenLoai() { return "Dau gia niem yet (co gia mua ngay)"; }
