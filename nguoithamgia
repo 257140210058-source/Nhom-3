@@ -1,25 +1,28 @@
 class NguoiThamGia {
+protected:
+    string ma, ten;
+    string hopThu[MAX_HOPTHU];
+    int soTB;
+
 public:
-    string ma;
-    string ten;
-    vector<string> hop_thu;
+    NguoiThamGia(string m, string t) {
+        ma = m;
+        ten = t;
+        soTB = 0;
+    }
+    virtual ~NguoiThamGia() {}
+    string layMa() { return ma; }
+    string layTen() { return ten; }
+    int laySoTB() { return soTB; }
+    string layTB(int i) { return hopThu[i]; }
+    void luuThongBao(string s) {
+        if (soTB < MAX_HOPTHU) hopThu[soTB++] = s;
+    }
 
-    NguoiThamGia(string ma, string ten)
-        : ma(move(ma)), ten(move(ten)) {}
-
-    virtual ~NguoiThamGia() = default;
-
-    virtual void cap_nhat(const PhienDauGia& phien, const string& thong_diep) = 0;
-    virtual string loai() const = 0;
-    virtual long long han_muc() const = 0;
+    virtual void capNhat(string maPhien, string tb, string giaHT) = 0;  // Observer.update
+    virtual ll hanMuc() = 0;
+    virtual string loai() = 0;
 };
-
-class NguoiMua : public NguoiThamGia {
-public:
-    long long han_muc_co_ban;
-
-    NguoiMua(string ma, string ten, long long han_muc)
-        : NguoiThamGia(move(ma), move(ten)), han_muc_co_ban(han_muc) {}
 
     void cap_nhat(const PhienDauGia& phien, const string& thong_diep) override;
     string loai() const override { return "Người mua"; }
