@@ -1,0 +1,9 @@
+void chucNangDong(SanDauGia &san) {
+    cout << endl << "=== DONG PHIEN ===" << endl;
+    PhienDauGia *p = chonPhien(san, "dong", 1);
+    if (p == NULL) return;
+    if (nhapSo("Xac nhan dong phien " + p->layMa() + "? (1. Co / 0. Khong): ", 0, 1) == 0) return;
+    string loi = p->dong();
+    if (loi != "") cout << "  [LOI] " << loi << endl;
+    else cout << "  Co the xem bien ban o muc 6." << endl;
+}
