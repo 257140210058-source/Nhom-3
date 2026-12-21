@@ -1,0 +1,24 @@
+int main() {
+    SanDauGia san;
+    duLieuMau(san);
+    cout << "Da nap du lieu mau: 3 nguoi tham gia, 4 phien (moi loai mot phien)." << endl;
+
+    int chon;
+    do {
+        hienMenu();
+        chon = (int)nhapSo("Chon chuc nang: ", 0, 9);
+        switch (chon) {
+            case 1: chucNangTao(san); break;
+            case 2: chucNangDangKy(san); break;
+            case 3: chucNangDatGia(san); break;
+            case 4: chucNangDong(san); break;
+            case 5: chucNangXem(san); break;
+            case 6: chucNangBienBan(san); break;
+            case 7: chucNangHaGia(san); break;
+            case 8: chucNangThemNguoi(san); break;
+            case 9: chucNangHopThu(san); break;
+            case 0: cout << "Tam biet!" << endl; break;
+        }
+    } while (chon != 0);
+    return 0;
+}
