@@ -1,0 +1,52 @@
+class NguoiThamGia {
+protected:
+    string ma, ten;
+    string hopThu[MAX_HOPTHU];
+    int soTB;
+
+public:
+    NguoiThamGia(string m, string t) {
+        ma = m;
+        ten = t;
+        soTB = 0;
+    }
+    virtual ~NguoiThamGia() {}
+    string layMa() { return ma; }
+    string layTen() { return ten; }
+    int laySoTB() { return soTB; }
+    string layTB(int i) { return hopThu[i]; }
+    void luuThongBao(string s) {
+        if (soTB < MAX_HOPTHU) hopThu[soTB++] = s;
+    }
+
+    virtual void capNhat(string maPhien, string tb, string giaHT) = 0;  // Observer.update
+    virtual ll hanMuc() = 0;
+    virtual string loai() = 0;
+};
+
+class NguoiMua : public NguoiThamGia {
+protected:
+    ll hanMucCoBan;
+
+public:
+    NguoiMua(string m, string t, ll hm) : NguoiThamGia(m, t) { hanMucCoBan = hm; }
+    void capNhat(string maPhien, string tb, string giaHT) {
+        luuThongBao("[" + thoiGian() + "][" + maPhien + "] " + tb);
+        cout << "    -> Thong bao toi " << ten << ": " << tb << endl;
+    }
+    ll hanMuc() { return hanMucCoBan; }
+    string loai() { return "Nguoi mua"; }
+};
+
+class NguoiMuaVIP : public NguoiMua {
+public:
+    NguoiMuaVIP(string m, string t, ll hm) : NguoiMua(m, t, hm) {}
+    void capNhat(string maPhien, string tb, string giaHT) {  // VIP nhan thong bao chi tiet hon
+        string nd = tb + " | Gia hien tai: " + giaHT;
+        luuThongBao("[VIP][" + thoiGian() + "][" + maPhien + "] " + nd);
+        cout << "    -> [VIP] Thong bao uu tien toi " << ten << ": " << nd << endl;
+    }
+    ll hanMuc() { return hanMucCoBan * 2; }  // VIP gap doi han muc
+    string loai() { return "Nguoi mua VIP"; }
+};
+
