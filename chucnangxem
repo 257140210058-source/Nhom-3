@@ -1,0 +1,4 @@
+void chucNangXem(SanDauGia &san) {
+    PhienDauGia *p = chonPhien(san, "xem dien bien gia", 0);
+    if (p != NULL) p->inDienBien();
+}
