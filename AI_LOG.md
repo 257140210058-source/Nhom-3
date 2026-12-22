@@ -11,6 +11,6 @@ Nhóm 3 **có sử dụng AI** để hỗ trợ code và báo cáo.
 | Chatgpt | , Code trên đã gộp chỉ ra phần thiếu, hướng dẫn hoàn thiện| File `san_dau_gia.cpp` | một số phần code bị thừa và chưua tối ưu |
 | Gemini | Sửa code đấu giá; thêm lớp Ngày Giờ; lỗi chạy C/C++ trong VS Code; dùng GitHub làm bài tập nhóm; yêu cầu tóm tắt | `san_dau_gia_final.cpp` | không có |
 | Gemini | Báo cáo đấu giá trực tuyến; đặc tả lớp từ code; tối ưu code C++ nhập liệu; chia việc; kế hoạch làm bài thi nhóm | 'ke_hoach.doc.x' | một số phần chia không hợp lí, một số lớp còn thiếu |
-| Sora AI | Yêu cầu khái quát và chỉnh sửa thêm theo phần khung trên của bài thuyết trình | "chủ đề.pptx" | một số trang slide không hợp lí, quá nhiều dữ kiện không hợp lí |
+| Sora AI | Yêu cầu khái quát và chỉnh sửa thêm theo phần khung trên của bài thuyết trình | "chủ đề.pptx" | một số trang slide không hợp lí, không khớp được mạch slide |
 
 
