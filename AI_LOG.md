@@ -2,7 +2,7 @@
 
 **Chủ đề 19: Đấu giá trực tuyến** · Nhóm: 3 · Cập nhật: 22/12/2026
 
-Nhóm 3 **có sử dụng AI** để hỗ trợ code và báo cáo.
+Nhóm 3 **có sử dụng AI** để hỗ trợ code và báo cáo và power point
 
 
 | Công cụ | Câu hỏi / chủ đề đã hỏi | Phần đã dùng | Phần đã sửa / bác bỏ và lý do |
