@@ -1,0 +1,60 @@
+  void inDienBien() {
+        cout << endl << "=== DIEN BIEN PHIEN " << ma << " ===" << endl;
+        cout << "Hinh thuc : " << tenLoai() << endl;
+        cout << "Tai san   : " << taiSan.ma << " - " << taiSan.ten << " (khoi diem " << tien(taiSan.giaKhoiDiem) << ")" << endl;
+        cout << "Luat gia  : " << luat->moTa() << endl;
+        cout << "Trang thai: " << trangThai() << " | Gia hien tai: " << giaHienTaiStr() << endl;
+        cout << "Theo doi  : " << soTheoDoi << " nguoi";
+        if (soTheoDoi > 0) {
+            cout << " (";
+            for (int i = 0; i < soTheoDoi; i++) {
+                if (i > 0) cout << ", ";
+                cout << theoDoi[i]->layTen();
+            }
+            cout << ")";
+        }
+        cout << endl << "-- Cac luot dat gia --" << endl;
+        if (soLuot == 0) cout << "  (chua co luot nao)" << endl;
+        for (int i = 0; i < soLuot; i++) {
+            cout << "  #" << lichSu[i].stt << " | " << lichSu[i].tg << " | " << lichSu[i].ng->layTen() << " | ";
+            if (anGia()) cout << "*** (gia kin)" << endl;
+            else cout << tien(lichSu[i].gia) << endl;
+        }
+        cout << "-- Nhat ky phien --" << endl;
+        for (int i = 0; i < soNhatKy; i++) cout << "  " << nhatKy[i] << endl;
+    }
+
+    void bienBan() {
+        string vach(62, '='), gach(62, '-');
+        cout << vach << endl << "     BIEN BAN KET QUA PHIEN DAU GIA " << ma << endl << vach << endl;
+        cout << "Hinh thuc        : " << tenLoai() << endl;
+        cout << "Tai san          : " << taiSan.ma << " - " << taiSan.ten << endl;
+        cout << "Gia khoi diem    : " << tien(taiSan.giaKhoiDiem) << endl;
+        cout << "Luat gia         : " << luat->moTa() << endl;
+        cout << "Thoi diem dong   : " << thoiDiemDong << endl;
+        cout << "Ly do ket thuc   : " << lyDoDong << endl;
+        cout << "So luot dat gia  : " << soLuot << endl;
+        cout << "So nguoi theo doi: " << soTheoDoi << endl << gach << endl << "KET QUA" << endl;
+        int w = nguoiThang();
+        if (w >= 0) {
+            cout << "  Nguoi thang : " << lichSu[w].ng->layTen() << " (" << lichSu[w].ng->layMa() << ")" << endl;
+            cout << "  Gia trung   : " << tien(lichSu[w].gia) << endl;
+            cout << "  Luot dat    : #" << lichSu[w].stt << " luc " << lichSu[w].tg << endl;
+            int dongGia = 0;
+            for (int i = 0; i < soLuot; i++)
+                if (i != w && lichSu[i].gia == lichSu[w].gia) dongGia++;
+            if (dongGia > 0)
+                cout << "  Luu y       : co " << dongGia << " luot khac dong gia, nguoi dat truoc duoc uu tien." << endl;
+        } else {
+            cout << "  Khong co nguoi thang - tai san chua duoc ban." << endl;
+        }
+        cout << gach << endl << "CHI TIET CAC LUOT DAT GIA" << endl;
+        if (soLuot == 0) cout << "  (khong co luot nao)" << endl;
+        for (int i = 0; i < soLuot; i++) {
+            cout << "  #" << lichSu[i].stt << " | " << lichSu[i].tg << " | " << lichSu[i].ng->layTen() << " | "
+                 << tien(lichSu[i].gia);
+            if (i == w) cout << "   <-- THANG";
+            cout << endl;
+        }
+        cout << vach << endl << "Bien ban lap luc: " << thoiGian() << endl;
+    }
