@@ -1,0 +1,46 @@
+class DauGiaHaGia : public PhienDauGia {
+private:
+    ll giaHT;
+
+public:
+    DauGiaHaGia(string m, TaiSan ts, LuatGia *l) : PhienDauGia(m, ts, l) { giaHT = ts.giaKhoiDiem; }
+    string tenLoai() override { return "Dau gia ha gia"; }
+    string giaHienTaiStr() override { return tien(giaHT); }
+    ll giaHienTai() { return giaHT; }
+    bool laHaGia() override { return true; }
+
+    // Dat gia = chap nhan mua o gia hien tai; nguoi dau tien chap nhan se thang.
+    void datGia(NguoiThamGia *ng, ll /*gia*/) override {
+        string loi = kiemTraChung(ng, giaHT);
+        if (loi != "") {
+            cout << "  [LOI] " << loi << endl;
+            return;
+        }
+        ghiLuot(ng, giaHT);
+        ghi(ng->layTen() + " chap nhan mua voi gia " + tien(giaHT) + ".");
+        cout << "  [OK] " << ng->layTen() << " chap nhan mua voi gia " << tien(giaHT) << "." << endl;
+        ketThuc("co nguoi chap nhan gia " + tien(giaHT));
+    }
+
+    void haGia() {
+        if (kiemTraKetThuc()) {
+            cout << "  [LOI] Phien " << ma << " da ket thuc, khong the ha gia." << endl;
+            return;
+        }
+        // Neu da o muc gia san ma van goi ha gia -> dong phien
+        if (giaHT <= luat->gioiHan) {
+            ghi("Khong the ha them vi gia da cham muc san " + tien(luat->gioiHan) + ".");
+            ketThuc("gia da cham san ma khong co nguoi mua");
+            return;
+        }
+
+        ll cu = giaHT;
+        ll moi = giaHT - luat->buocGia;
+        if (moi < luat->gioiHan) moi = luat->gioiHan;  // Cho phep ha cham dung gia san mot lan cuoi
+
+        giaHT = moi;
+        ghi("Ha gia tu " + tien(cu) + " xuong " + tien(moi) + ".");
+        cout << "  [OK] Gia phien " << ma << " da ha xuong " << tien(moi) << "." << endl;
+        thongBao("Gia \"" + taiSan.ten + "\" vua ha tu " + tien(cu) + " xuong " + tien(moi) + ".", nullptr);
+    }
+};
