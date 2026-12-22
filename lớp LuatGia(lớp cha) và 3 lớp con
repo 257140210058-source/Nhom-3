@@ -12,7 +12,7 @@ public:
     virtual string moTa() = 0;
 };
 
-class LuatTangDan : public LuatGia { \\ lop 
+class LuatTangDan : public LuatGia { \\ lop ke thua
 public:
     LuatTangDan(ll b, ll tran) : LuatGia(b, tran) {}
     ll giaToiThieu(ll giaCaoNhat, bool coGia, ll giaKhoiDiem) {
