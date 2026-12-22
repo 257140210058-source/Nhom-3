@@ -1,0 +1,7 @@
+void chucNangBienBan(SanDauGia &san) {
+    cout << endl << "=== BIEN BAN KET QUA ===" << endl;
+    PhienDauGia *p = chonPhien(san, "lap bien ban", 2);
+    if (p == NULL) return;
+    cout << endl;
+    p->bienBan();
+}
