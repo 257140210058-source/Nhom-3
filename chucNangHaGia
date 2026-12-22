@@ -1,0 +1,5 @@
+void chucNangHaGia(SanDauGia &san) {
+    cout << endl << "=== HA GIA (PHIEN HA GIA) ===" << endl;
+    PhienDauGia *p = chonPhien(san, "ha gia", 3);
+    if (p != NULL) p->haGia();
+}
