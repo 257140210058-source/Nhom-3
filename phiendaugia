@@ -1,0 +1,24 @@
+struct TaiSan {
+    string ma, ten;
+    ll giaKhoiDiem;
+    TaiSan(string m, string t, ll g) {
+        ma = m;
+        ten = t;
+        giaKhoiDiem = g;
+    }
+};
+
+
+// ===================== FACTORY =====================
+class PhienFactory {
+public:
+    // loai: 1 tang dan, 2 niem yet, 3 kin, 4 ha gia
+    // x = gia tran (loai 1, 3) / gia mua ngay (loai 2) / gia san (loai 4)
+    static PhienDauGia *tao(int loai, string ma, TaiSan ts, ll buoc, ll x) {
+        if (loai == 1) return new DauGiaTang(ma, ts, new LuatTangDan(buoc, x));
+        if (loai == 2) return new DauGiaNiemYet(ma, ts, new LuatTangDan(buoc, x), x);
+        if (loai == 3) return new DauGiaKin(ma, ts, new LuatGiaKin(x));
+        if (loai == 4) return new DauGiaHaGia(ma, ts, new LuatHaGia(buoc, x));
+        return NULL;
+    }
+};
