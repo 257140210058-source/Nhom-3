@@ -1,0 +1,23 @@
+class DauGiaTang : public PhienDauGia {
+public:
+    DauGiaTang(string m, TaiSan ts, LuatGia *l) : PhienDauGia(m, ts, l) {}
+    string tenLoai() { return "Dau gia tang dan"; }
+
+    void datGia(NguoiThamGia *ng, ll gia) {
+        string loi = kiemTraChung(ng, gia);
+        int w = nguoiThang();
+        if (loi == "" && w >= 0 && lichSu[w].ng == ng)
+            loi = ng->layTen() + " dang la nguoi tra gia cao nhat, khong can tu vuot gia minh.";
+        if (loi == "") loi = luat->kiemTra(gia, giaCaoNhat(), coGia(), taiSan.giaKhoiDiem);  // Strategy
+        if (loi != "") {
+            cout << "  [LOI] " << loi << endl;
+            return;
+        }
+        string tb = ng->layTen() + " vua tra " + tien(gia) + " cho \"" + taiSan.ten + "\"";
+        if (w >= 0) tb += " (vuot gia " + tien(lichSu[w].gia) + " cua " + lichSu[w].ng->layTen() + ")";
+        ghiLuot(ng, gia);
+        ghi(ng->layTen() + " tra " + tien(gia) + ".");
+        cout << "  [OK] " << ng->layTen() << " dat gia " << tien(gia) << " thanh cong." << endl;
+        thongBao(tb + ".", ng);  
+    }
+};

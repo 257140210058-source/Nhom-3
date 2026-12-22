@@ -1,0 +1,25 @@
+class DauGiaNiemYet : public DauGiaTang {
+protected:
+    ll giaMuaNgay; 
+public:
+    DauGiaNiemYet(string m, TaiSan ts, LuatGia *l, ll gmn) : DauGiaTang(m, ts, l) { giaMuaNgay = gmn; }
+    string tenLoai() { return "Dau gia niem yet (co gia mua ngay)"; }
+
+    void datGia(NguoiThamGia *ng, ll gia) {
+        if (giaMuaNgay > 0 && gia >= giaMuaNgay) {  // mua ngay -> ket thuc phien
+            string loi = kiemTraChung(ng, giaMuaNgay);
+            if (loi != "") {
+                cout << "  [LOI] " << loi << endl;
+                return;
+            }
+            ghiLuot(ng, giaMuaNgay);
+            ghi(ng->layTen() + " MUA NGAY voi gia " + tien(giaMuaNgay) + ".");
+            cout << "  [OK] " << ng->layTen() << " da MUA NGAY voi gia " << tien(giaMuaNgay) << "." << endl;
+            ketThuc("co nguoi mua ngay");
+            return;
+        }
+        DauGiaTang::datGia(ng, gia);  // con lai xu ly nhu dau gia tang dan
+    }
+
+    bool kiemTraKetThuc() { return daDong || (giaMuaNgay > 0 && giaCaoNhat() >= giaMuaNgay); }
+};
